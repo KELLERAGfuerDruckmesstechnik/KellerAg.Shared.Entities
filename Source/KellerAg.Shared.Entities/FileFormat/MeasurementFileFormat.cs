@@ -148,6 +148,8 @@ namespace KellerAg.Shared.Entities.FileFormat
         public MeasurementFileFormatWaterCalculationStoredInDevice WaterCalculationStoredInDeviceSettings { get; set; }
 
         public List<MeasurementFileFormatChannelCalculation> ChannelCalculations { get; set; }
+
+        public double[] ChannelTareValues { get; set; }
     }
 
     public class CompensationInfo
