@@ -154,6 +154,11 @@ namespace KellerAg.Shared.Entities.FileFormat
         /// in the device standard channels. Channels without a tare value are 0.
         /// </summary>
         public double[] ChannelTareValues { get; set; }
+
+        /// <summary>
+        /// None/Interval (0), Leak (1), Peak (2), Event (3), Rate (4)
+        /// </summary>
+        public int MeasurementMode { get; set; }
     }
 
     public class CompensationInfo
