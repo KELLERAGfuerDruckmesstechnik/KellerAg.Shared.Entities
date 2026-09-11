@@ -107,6 +107,11 @@ namespace KellerAg.Shared.Entities.Channel
         P_Absolute = 80,
         P_Relative = 81,
 
+        P_Absolute_Min = 90,
+        P_Absolute_Max = 91,
+        P_Relative_Min = 92,
+        P_Relative_Max = 93,
+
         /// <summary>
         /// Generic Calculation channel type used by the KELLER FileFormat to
         /// identify all kinds of calculation including water calculations

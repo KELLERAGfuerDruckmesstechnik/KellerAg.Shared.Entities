@@ -149,6 +149,10 @@ namespace KellerAg.Shared.Entities.FileFormat
 
         public List<MeasurementFileFormatChannelCalculation> ChannelCalculations { get; set; }
 
+        /// <summary>
+        /// The tare value per channel. The index corresponds to the index of the channel
+        /// in the device standard channels. Channels without a tare value are 0.
+        /// </summary>
         public double[] ChannelTareValues { get; set; }
     }
 
