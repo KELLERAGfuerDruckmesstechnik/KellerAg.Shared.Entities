@@ -27,7 +27,8 @@ namespace KellerAg.Shared.Entities.Communication.DemoDevices
         public bool EchoOn { get; set; }
         public bool AutoEcho { get; set; }
         public bool IsOpen => true;
-        public bool IsBluetooth { get; set; }
+        public bool IsBluetoothClassic { get; set; }
+        public bool IsBluetoothLowEnergy { get; set; }
 
         public int Speed => 9600;
         public object Interface { get; set; }

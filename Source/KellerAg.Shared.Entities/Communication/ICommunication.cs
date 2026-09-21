@@ -22,7 +22,10 @@ namespace KellerAg.Shared.Entities.Communication
         bool IsOpen { get; }
 
         /// <summary>= true, wenn die Schnittstelle eine Bluetoothschnittstelle ist</summary>
-        bool IsBluetooth { get; set; }
+        bool IsBluetoothClassic { get; set; }
+        
+        /// <summary>= true, wenn die Schnittstelle eine Bluetooth Low Energy Schnittstelle ist</summary>
+        bool IsBluetoothLowEnergy { get; set; }
 
         /// <summary>gibt die geschwindigkeit der Schnittstelle zurück</summary>
         int Speed { get; }
