@@ -27,6 +27,12 @@ namespace KellerAg.Shared.Entities.Communication.DemoDevices
         /// <summary>Register address of MDB_RCRD_INTERNAL_CMD, used to select the block/command for record reading.</summary>
         private const int RecordInternalCmdRegisterAddress = 0xB03C;
 
+        /// <summary>Register address of MDB_CLASS_GROUP: low byte = class, high byte = group.</summary>
+        private const int ClassGroupRegisterAddress = 0x020E;
+
+        /// <summary>Register address of MDB_CFG_YEAR_WEEK: low byte = year, high byte = week (used as firmware major/minor).</summary>
+        private const int YearWeekRegisterAddress = 0x020F;
+
         public string Name { get; }
 
         public bool EchoOn { get; set; }
@@ -128,6 +134,21 @@ namespace KellerAg.Shared.Entities.Communication.DemoDevices
 
                         // Modbus Function 6 response is an echo of the request.
                         rcfBuffer = AppendModbusCrc(command.Take(6).ToArray());
+                        break;
+                    }
+                case 48: // Kellerbus-style KellerProtocol.F48 "initialize and unlock" request, must work for every device.
+                    {
+                        // Response layout (KellerProtocol.F48): [class, group, year, week]
+                        var classGroup = Configuration.Get(ClassGroupRegisterAddress) ?? new byte[] { 0, 0 };
+                        var yearWeek = Configuration.Get(YearWeekRegisterAddress) ?? new byte[] { 0, 0 };
+
+                        var deviceClass = classGroup.Length > 0 ? classGroup[0] : (byte)0;
+                        var deviceGroup = classGroup.Length > 1 ? classGroup[1] : (byte)0;
+                        var year = yearWeek.Length > 0 ? yearWeek[0] : (byte)0;
+                        var week = yearWeek.Length > 1 ? yearWeek[1] : (byte)0;
+
+                        var response = new byte[] { address, functionCode, deviceClass, deviceGroup, year, week };
+                        rcfBuffer = AppendKellerbusCrc(response);
                         break;
                     }
                 default:
