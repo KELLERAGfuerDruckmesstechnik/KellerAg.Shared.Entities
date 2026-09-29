@@ -148,7 +148,7 @@ namespace KellerAg.Shared.Entities.Communication.DemoDevices
                     }
                 case 48: // Kellerbus-style KellerProtocol.F48 "initialize and unlock" request, must work for every device.
                     {
-                        // Response layout (KellerProtocol.F48): [class, group, year, week]
+                        // Response layout (KellerProtocol.F48): [class, group, year, week, reserved, reserved] (6 data bytes)
                         var classGroup = Configuration.Get(ClassGroupRegisterAddress) ?? new byte[] { 0, 0 };
                         var yearWeek = Configuration.Get(YearWeekRegisterAddress) ?? new byte[] { 0, 0 };
 
@@ -157,7 +157,7 @@ namespace KellerAg.Shared.Entities.Communication.DemoDevices
                         var year = yearWeek.Length > 0 ? yearWeek[0] : (byte)0;
                         var week = yearWeek.Length > 1 ? yearWeek[1] : (byte)0;
 
-                        var response = new byte[] { address, functionCode, deviceClass, deviceGroup, year, week };
+                        var response = new byte[] { address, functionCode, deviceClass, deviceGroup, year, week, 0, 0 };
                         rcfBuffer = AppendKellerbusCrc(response);
                         break;
                     }
