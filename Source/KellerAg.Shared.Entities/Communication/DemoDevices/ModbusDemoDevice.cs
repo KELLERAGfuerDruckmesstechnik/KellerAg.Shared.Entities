@@ -91,7 +91,7 @@ namespace KellerAg.Shared.Entities.Communication.DemoDevices
         public void send(byte[] command, out byte[] rcfBuffer, int readByteCount)
         {
             rcfBuffer = Array.Empty<byte>();
-            if (command.Length < 6)
+            if (command.Length < 4)
             {
                 return;
             }
@@ -103,6 +103,11 @@ namespace KellerAg.Shared.Entities.Communication.DemoDevices
             {
                 case 3: // Read Holding Registers
                     {
+                        if (command.Length < 6)
+                        {
+                            return;
+                        }
+
                         var registerAddress = (command[2] << 8) + command[3];
                         var registerCount = (command[4] << 8) + command[5];
                         var expectedByteCount = registerCount * 2;
@@ -125,6 +130,11 @@ namespace KellerAg.Shared.Entities.Communication.DemoDevices
                     }
                 case 6: // Write Single Register
                     {
+                        if (command.Length < 6)
+                        {
+                            return;
+                        }
+
                         var registerAddress = (command[2] << 8) + command[3];
                         if (registerAddress == RecordInternalCmdRegisterAddress)
                         {
