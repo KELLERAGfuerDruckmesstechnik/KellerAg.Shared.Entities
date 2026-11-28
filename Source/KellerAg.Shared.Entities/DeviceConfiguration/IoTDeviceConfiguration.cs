@@ -46,6 +46,8 @@ namespace KellerAg.Shared.Entities.DeviceConfiguration
         /// <summary>
         /// IoT-Lora: 1
         /// IoT-Cellular: 2
+        /// LEO Ultimate: 3 (KellerAg.Shared.DeviceCommunication)
+        /// Classic logger (LEO5, LEO Record, DCX): 4 (<see cref="LoggerDeviceConfigurationModel"/>)
         /// </summary>
         public virtual int DeviceConfigurationType { get; set; }
 
