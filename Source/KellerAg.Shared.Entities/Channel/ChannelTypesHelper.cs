@@ -20,6 +20,8 @@ namespace KellerAg.Shared.Entities.Channel
                 case DeviceType.DCX22:
                     return new[] { ChannelType.Pd_P1P2, ChannelType.P1, ChannelType.P2, ChannelType.T, ChannelType.TOB1, ChannelType.TOB2, ChannelType.CounterIn, ChannelType.Undefined, ChannelType.Undefined, ChannelType.Undefined };
                 case DeviceType.DCX22AA:
+                case DeviceType.S30X:
+                case DeviceType.S30X2:
                     return new[] { ChannelType.Pd_P1P2, ChannelType.P1, ChannelType.P2, ChannelType.T, ChannelType.TOB1, ChannelType.TOB2, ChannelType.Undefined, ChannelType.Undefined, ChannelType.Undefined, ChannelType.Undefined };
                 case DeviceType.DCX18ECO:
                     return new[] { ChannelType.Pd_P1P2, ChannelType.P1, ChannelType.P2, ChannelType.T, ChannelType.TOB1, ChannelType.TOB2, ChannelType.Undefined, ChannelType.Undefined, ChannelType.Undefined, ChannelType.Undefined };
