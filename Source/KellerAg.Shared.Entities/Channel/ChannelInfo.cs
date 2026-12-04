@@ -139,7 +139,9 @@ namespace KellerAg.Shared.Entities.Channel
                     new ChannelInfo(ChannelType.P_Relative_Min                 , (int)ChannelType.P_Relative_Min           , "P Rel Min"          , "", "#000000", UnitType.Pressure),
                     new ChannelInfo(ChannelType.P_Relative_Max                 , (int)ChannelType.P_Relative_Max           , "P Rel Max"          , "", "#000000", UnitType.Pressure),
 
-                    new ChannelInfo(ChannelType.Calculation                    , (int)ChannelType.Calculation              , "Calculation"     , "Calculated Channel", "#000000", UnitType.Unknown)
+                    new ChannelInfo(ChannelType.Calculation                    , (int)ChannelType.Calculation              , "Calculation"     , "Calculated Channel", "#000000", UnitType.Unknown),
+                    new ChannelInfo(ChannelType.P1_Magnitude                   , (int)ChannelType.P1_Magnitude             , "|P1|"            , "", "#107c10", UnitType.Pressure),
+                    new ChannelInfo(ChannelType.Pd_P1P2_Magnitude              , (int)ChannelType.Pd_P1P2_Magnitude        , "|P1-P2|"         , "", "#87a100", UnitType.Pressure)
         };
         }
 

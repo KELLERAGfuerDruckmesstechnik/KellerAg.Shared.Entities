@@ -116,6 +116,12 @@ namespace KellerAg.Shared.Entities.Channel
         /// Generic Calculation channel type used by the KELLER FileFormat to
         /// identify all kinds of calculation including water calculations
         /// </summary>
-        Calculation = 100
+        Calculation = 100,
+
+        /// <summary>Series 30 CH0 mode 11: absolute value of P1.</summary>
+        P1_Magnitude = 101,
+
+        /// <summary>Series 30 CH0 mode 12: absolute value of P1 minus P2.</summary>
+        Pd_P1P2_Magnitude = 102
     }
 }
