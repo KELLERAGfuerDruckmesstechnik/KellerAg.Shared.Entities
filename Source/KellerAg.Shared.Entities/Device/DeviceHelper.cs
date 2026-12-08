@@ -89,7 +89,8 @@ public static class DeviceHelper
 
         return type switch
         {
-            DeviceType.ADT1 or DeviceType.ARC1_lora => $"{prefix}-{eui}",
+            DeviceType.ADT1 or DeviceType.ARC1_lora => $"{PrefixEui}-{eui}",
+            DeviceType.GSM1 or DeviceType.GSM2 or DeviceType.GSM3 => $"{prefix}-{serialNumber}",
             _ => $"{prefix}-{deviceType}-{serialNumber}"
         };
     }
