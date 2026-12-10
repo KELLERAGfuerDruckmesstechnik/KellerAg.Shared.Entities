@@ -119,8 +119,33 @@ namespace KellerAg.Shared.Entities.Device
             };
         }
 
+        /// <summary>
+        /// Device class reported by any device that is currently running a bootloader.
+        /// </summary>
+        public const int BootloaderClass = 100;
+
+        /// <summary>
+        /// Bootloader group of an OTA bootloader (e.g. LEO Ultimate OTA bootloader 100.30).
+        /// </summary>
+        public const int BootloaderGroupOta = 30;
+
+        /// <summary>
+        /// Bootloader group of a second-level bootloader (e.g. LEO Ultimate 2nd-level bootloader 100.40).
+        /// </summary>
+        public const int BootloaderGroupSecondLevel = 40;
+
+        /// <summary>
+        /// Returns the <see cref="DeviceInfo"/> of the given device class and group.
+        /// Class <see cref="BootloaderClass"/> is always classified as <see cref="Device.DeviceType.Bootloader"/>
+        /// and keeps the reported group. Unknown combinations return the "Unknown device" (0.0).
+        /// </summary>
         public static DeviceInfo GetInfo(int deviceClass, int group)
         {
+            if (deviceClass == BootloaderClass)
+            {
+                return CreateBootloaderInfo(group);
+            }
+
             return GetDevices().SingleOrDefault(device => device.Class == deviceClass && device.Group == group) ?? GetDevices()[0];
         }
 
@@ -142,6 +167,25 @@ namespace KellerAg.Shared.Entities.Device
             }
 
             return GetInfo(0, 0);
+        }
+
+        private static DeviceInfo CreateBootloaderInfo(int group)
+        {
+            string description;
+            switch (group)
+            {
+                case BootloaderGroupOta:
+                    description = "OTA bootloader";
+                    break;
+                case BootloaderGroupSecondLevel:
+                    description = "Second-level bootloader";
+                    break;
+                default:
+                    description = "Device is in bootloader mode";
+                    break;
+            }
+
+            return new DeviceInfo("Bootloader", description, BootloaderClass, group, DeviceType.Bootloader);
         }
 
         internal DeviceInfo(string name, string description, int deviceClass, int group, DeviceType type)
@@ -172,6 +216,11 @@ namespace KellerAg.Shared.Entities.Device
         public double[] ChannelMinValues { get; set; }
 
         public bool IsCTD => Class == 5 && Group == 10;
+
+        /// <summary>
+        /// True if the device is running a bootloader (device class 100).
+        /// </summary>
+        public bool IsBootloader => DeviceType == DeviceType.Bootloader;
 
         public bool HasLeakMode => DeviceType == DeviceType.Lex1; // Are there others?
     }

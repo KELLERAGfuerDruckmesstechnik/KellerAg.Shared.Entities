@@ -53,5 +53,10 @@ namespace KellerAg.Shared.Entities.Device
         ARC1_lora,
         Bt_Transmitter,
         LEO_Ultimate,
+        /// <summary>
+        /// Any device reporting device class 100, i.e. currently running a bootloader.
+        /// This is a classification only and does not identify the actual product.
+        /// </summary>
+        Bootloader,
     }
 }

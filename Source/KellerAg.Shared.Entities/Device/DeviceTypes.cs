@@ -48,6 +48,7 @@ public class DeviceTypes : Dictionary<DeviceType, string>
             { DeviceType.GSM3            , "ARC1.jpg"},
             { DeviceType.Bt_Transmitter  , "BT_Transmitter.jpg"},
             { DeviceType.LEO_Ultimate    , "LEO_Ultimate.jpg"},
+            { DeviceType.Bootloader      , "dcx_22aaCombo.jpg"},
         };
 
 
@@ -89,6 +90,7 @@ public class DeviceTypes : Dictionary<DeviceType, string>
             { DeviceType.GSM3            , "https://keller-pressure.com/en/products/data-loggers/remote-transmission-units-with-data-logger/arc1-tube"},
             { DeviceType.Bt_Transmitter  , "https://keller-pressure.com/en/products"},
             { DeviceType.LEO_Ultimate    , "https://keller-pressure.com/en/products"},
+            { DeviceType.Bootloader      , "https://keller-pressure.com/en/products"},
         };
 
     /// <summary>
@@ -138,6 +140,13 @@ public class DeviceTypes : Dictionary<DeviceType, string>
     /// <param name="type"></param>
     /// <returns></returns>
     public static bool IsLeoUltimateDevice(DeviceType type) => type == DeviceType.LEO_Ultimate;
+
+    /// <summary>
+    /// Returns true if the device is running a bootloader (device class 100)
+    /// </summary>
+    /// <param name="type"></param>
+    /// <returns></returns>
+    public static bool IsBootloader(DeviceType type) => type == DeviceType.Bootloader;
                                               
 
     /// <summary>
