@@ -12,7 +12,7 @@ public class DeviceTypes : Dictionary<DeviceType, string>
     //Except Converter: They have 467x254
     public static DeviceTypes PictureFileName { get; } = new()
         {
-            { DeviceType.Unknown         , "dcx_22aaCombo.jpg"},
+            { DeviceType.Unknown         , ""},
             { DeviceType.Castello        , "Castello.jpg"},
             { DeviceType.DCX22           , "dcx_22.jpg"},
             { DeviceType.DCX18ECO        , "dcx_18.jpg"},
@@ -48,7 +48,7 @@ public class DeviceTypes : Dictionary<DeviceType, string>
             { DeviceType.GSM3            , "ARC1.jpg"},
             { DeviceType.Bt_Transmitter  , "BT_Transmitter.jpg"},
             { DeviceType.LEO_Ultimate    , "LEO_Ultimate.jpg"},
-            { DeviceType.Bootloader      , "dcx_22aaCombo.jpg"},
+            { DeviceType.Bootloader      , ""},
         };
 
 
